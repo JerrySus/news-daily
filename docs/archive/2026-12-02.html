@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 投资分析日报 - 2026-12-02</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Microsoft YaHei",sans-serif;background:#0f0f14;color:#e0e0e0;line-height:1.6;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);padding:28px 20px;text-align:center;border-bottom:1px solid #2a2a3e}
+.header h1{font-size:22px;color:#e15241;margin-bottom:4px}
+.header .date{font-size:14px;color:#888}
+.header .badge-row{margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.container{max-width:800px;margin:0 auto;padding:16px}
+.nav{display:flex;gap:8px;margin-bottom:20px}
+.nav a{color:#e15241;text-decoration:none;font-size:13px;padding:6px 12px;background:#1a1a2e;border-radius:6px;border:1px solid #2a2a3e}
+.nav a:hover{background:#2a2a3e}
+.section-title{font-size:16px;font-weight:600;margin:20px 0 12px;padding-left:10px;border-left:3px solid #e15241}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:16px}
+.mc{background:#1a1a2e;border-radius:10px;padding:14px;border:1px solid #2a2a3e}
+.mc-name{font-size:12px;color:#888}
+.mc-code{color:#555;font-size:10px}
+.mc-price{font-size:20px;font-weight:700;margin:4px 0;color:#f0f0f0}
+.mc-chg{font-size:13px;font-weight:600}
+.mc-chg.up{color:#e15241}
+.mc-chg.down{color:#1aad19}
+.summary-box{background:#1a1a2e;border-radius:10px;padding:16px;margin-bottom:20px;border:1px solid #2a2a3e}
+.summary-box h3{font-size:15px;margin-bottom:10px}
+.summary-row{padding:6px 0;font-size:13px;border-bottom:1px solid #2a2a3e}
+.summary-dir{font-weight:600}
+.summary-ind{color:#888;margin-left:8px}
+.forecast-box{background:#1a1a2e;border-radius:10px;padding:16px;margin-bottom:20px;border:1px solid #2a2a3e}
+.forecast-box.fc-error{border-color:#e15241;color:#e15241;font-size:13px}
+.fc-period{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #2a2a3e}
+.fc-period:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.fc-title{font-size:14px;font-weight:700;color:#f0f0f0;margin-bottom:4px}
+.fc-view{font-size:12px;color:#999;margin-bottom:8px;line-height:1.6}
+.fc-side{margin-top:8px;padding:8px 10px;border-radius:6px;font-size:13px}
+.fc-side.bull{background:rgba(225,82,65,.06);border-left:3px solid #e15241}
+.fc-side.bear{background:rgba(26,173,25,.06);border-left:3px solid #1aad19}
+.fc-tag{font-weight:700;font-size:12px}
+.fc-side.bull .fc-tag{color:#e15241}
+.fc-side.bear .fc-tag{color:#1aad19}
+.fc-item{margin-top:8px;line-height:1.6}
+.fc-ind{font-weight:600;color:#f0f0f0}
+.fc-act{font-size:11px;padding:1px 8px;border-radius:8px;margin-left:6px;background:rgba(255,193,7,.15);color:#ffc107;font-weight:600}
+.fc-reason{color:#999;font-size:12px;margin-top:2px}
+.fc-disclaimer{margin-top:12px;padding-top:10px;border-top:1px solid #2a2a3e;font-size:11px;color:#666;line-height:1.6}
+.card{border-radius:10px;padding:16px;margin-bottom:12px;border:1px solid #2a2a3e;background:#1a1a2e}
+.card.bullish{border-left:3px solid #e15241}
+.card.bearish{border-left:3px solid #1aad19}
+.card.neutral{border-left:3px solid #666}
+.card-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.card-dir{font-weight:700;font-size:14px}
+.card-date{font-size:13px;color:#aaa;flex:1}
+.badge{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.badge-strong{background:rgba(225,82,65,.2);color:#e15241}
+.badge-mid{background:rgba(255,193,7,.2);color:#ffc107}
+.badge-weak{background:rgba(102,102,102,.2);color:#999}
+.card-row{margin-bottom:4px;font-size:13px}
+.card-row.analysis{color:#bbb;margin-top:6px;padding:8px;background:rgba(255,255,255,.03);border-radius:6px}
+.card-news-link{color:#e0e0e0;text-decoration:none;font-size:13px;flex:1;line-height:1.4}
+.card-news-link:hover{color:#e15241;text-decoration:underline}
+.card-source{font-size:10px;color:#666;background:rgba(255,255,255,.05);padding:1px 6px;border-radius:3px;flex-shrink:0}
+.card-summary{font-size:12px;color:#888;margin-bottom:8px;padding:6px 10px;background:rgba(255,255,255,.02);border-radius:4px;line-height:1.5}
+.card-row.chain{color:#bbb;margin-top:8px;padding:10px;background:rgba(225,82,65,.05);border-radius:6px;line-height:1.7;font-size:13px}
+.card-row.suggestion{color:#e15241;margin-top:8px;font-weight:500;line-height:1.6}
+.card-funds{margin-top:6px}
+.card-funds strong{font-size:12px;color:#aaa}
+.fund-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fund-tag{display:inline-block;padding:5px 10px;background:rgba(225,82,65,.1);color:#e15241;border-radius:6px;font-size:12px;text-decoration:none;border:1px solid rgba(225,82,65,.2);transition:all .2s}
+.fund-tag:hover{background:rgba(225,82,65,.2);border-color:#e15241}
+.footer{text-align:center;padding:30px;color:#555;font-size:12px}
+.na{color:#666}
+@media(max-width:480px){.market-grid{grid-template-columns:repeat(2,1fr)}.header h1{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AI 投资分析日报</h1>
+  <div class="date">2026-12-02 星期三</div>
+  <div class="badge-row">
+    <span class="badge badge-strong">AI分析师: DeepSeek</span>
+    <span class="badge badge-mid">仅供参考，不构成投资建议</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="nav">
+    <a href="/">首页</a>
+    <a href="/archive/">历史日报</a>
+  </div>
+
+  <div class="section-title">市场行情</div>
+  <div class="market-grid"><div class="mc">
+      <div class="mc-name">上证指数 <span class="mc-code">000001</span></div>
+      <div class="mc-price">3667.76</div>
+      <div class="mc-chg up">+0.40%</div>
+    </div><div class="mc">
+      <div class="mc-name">深证成指 <span class="mc-code">399001</span></div>
+      <div class="mc-price">11062.43</div>
+      <div class="mc-chg up">+0.55%</div>
+    </div><div class="mc">
+      <div class="mc-name">创业板指 <span class="mc-code">399006</span></div>
+      <div class="mc-price">2484.30</div>
+      <div class="mc-chg up">+0.62%</div>
+    </div><div class="mc">
+      <div class="mc-name">沪深300 <span class="mc-code">000300</span></div>
+      <div class="mc-price">4076.09</div>
+      <div class="mc-chg down">-0.15%</div>
+    </div><div class="mc">
+      <div class="mc-name">科创50 <span class="mc-code">000688</span></div>
+      <div class="mc-price">1397.74</div>
+      <div class="mc-chg up">+1.90%</div>
+    </div><div class="mc">
+      <div class="mc-name">道琼斯 <span class="mc-code">DJI</span></div>
+      <div class="mc-price">50935.33</div>
+      <div class="mc-chg up">+0.22%</div>
+    </div><div class="mc">
+      <div class="mc-name">纳斯达克 <span class="mc-code">IXIC</span></div>
+      <div class="mc-price">24800.05</div>
+      <div class="mc-chg up">+1.31%</div>
+    </div><div class="mc">
+      <div class="mc-name">标普500 <span class="mc-code">SPX</span></div>
+      <div class="mc-price">7404.20</div>
+      <div class="mc-chg up">+0.81%</div>
+    </div></div>
+
+  <div class="section-title">AI 投资预测</div><div class="forecast-box"><div class="fc-period">
+      <div class="fc-title">📅 明日预测（2026-12-03）</div>
+      <div class="fc-view">科创50涨近2%、算力链涨停潮叠加VIX跳水与美股走强，风险偏好明显回暖，明日成长风格有望继续占优；但沪深300逆势微跌显示增量资金有限，指数或以科技领涨的结构性行情为主，需防高位连板股澄清后的分歧。</div>
+      <div class="fc-side bull"><span class="fc-tag">📈 利好 · 加仓方向</span><div class="fc-item">
+          <span class="fc-ind">国产AI芯片与半导体设备</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">DeepSeek验证昇腾推理、云厂商转向国产芯片，情绪与资金共振</div>
+          <div class="fund-list"><span class="fund-tag">008887 华夏国证半导体芯片ETF联接A</span><span class="fund-tag">512480 国联安中证全指半导体产品与设备ETF</span><span class="fund-tag">320007 诺安成长混合</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">光模块与AI服务器（算力硬件）</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">算力链催化密集、资金加仓13股，明日仍是主线扩散方向</div>
+          <div class="fund-list"><span class="fund-tag">008087 华夏中证5G通信主题ETF联接A</span><span class="fund-tag">519674 银河创新成长混合A</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">券商与互联网金融</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">VIX跳水、外围风险缓和，成交量放大直接受益</div>
+          <div class="fund-list"><span class="fund-tag">161720 招商中证全指证券公司指数A</span><span class="fund-tag">512880 国泰中证全指证券公司ETF</span></div>
+        </div></div><div class="fc-side bear"><span class="fc-tag">📉 利空 · 减仓/清仓方向</span><div class="fc-item">
+          <span class="fc-ind">影视传媒与微短剧</span><span class="fc-act">减仓</span>
+          <div class="fc-reason">广电总局专项治理落地，投流买量逻辑受抑，短线情绪承压</div>
+          <div class="fund-list"><span class="fund-tag">001071 华安媒体互联网混合</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">白酒等价值蓝筹</span><span class="fc-act">减仓</span>
+          <div class="fc-reason">沪深300逆势收跌，资金转向科技成长，短期风格不利</div>
+          <div class="fund-list"><span class="fund-tag">161725 招商中证白酒指数A</span><span class="fund-tag">005827 易方达蓝筹精选混合</span></div>
+        </div></div>
+    </div><div class="fc-period">
+      <div class="fc-title">📅 一月后预测（2027-01-02）</div>
+      <div class="fc-view">一月维度看政策与业绩传导：国产算力订单与信创招标有望逐步落地，国资委组建特种化工集团带来央企重组主题；指数或呈震荡上行格局，成长主线内部从概念炒作转向订单与业绩兑现。</div>
+      <div class="fc-side bull"><span class="fc-tag">📈 利好 · 加仓方向</span><div class="fc-item">
+          <span class="fc-ind">半导体设备与先进封装</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">国产替代订单能见度提升，资本开支向国内倾斜逐步验证</div>
+          <div class="fund-list"><span class="fund-tag">008887 华夏国证半导体芯片ETF联接A</span><span class="fund-tag">512480 国联安中证全指半导体产品与设备ETF</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">信创与国产软件</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">大模型与国产芯片适配推进，政企招标进入落地窗口</div>
+          <div class="fund-list"><span class="fund-tag">001630 天弘中证计算机主题指数A</span><span class="fund-tag">519674 银河创新成长混合A</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">特种化工与军工新材料</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">央企重组催化，含氟材料、电子特气与航材需求同步景气</div>
+          <div class="fund-list"><span class="fund-tag">001475 易方达国防军工混合</span><span class="fund-tag">512660 国泰中证军工ETF</span></div>
+        </div></div><div class="fc-side bear"><span class="fc-tag">📉 利空 · 减仓/清仓方向</span><div class="fc-item">
+          <span class="fc-ind">影视传媒与网络视听</span><span class="fc-act">减仓</span>
+          <div class="fc-reason">专项治理细则落地，内容供给与广告投放短期双降</div>
+          <div class="fund-list"><span class="fund-tag">001071 华安媒体互联网混合</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">白酒与可选消费</span><span class="fc-act">减仓</span>
+          <div class="fc-reason">资金持续分流至科技主线，需求端缺乏超预期催化</div>
+          <div class="fund-list"><span class="fund-tag">161725 招商中证白酒指数A</span><span class="fund-tag">005827 易方达蓝筹精选混合</span></div>
+        </div></div>
+    </div><div class="fc-period">
+      <div class="fc-title">📅 半年后预测（2027-06-02）</div>
+      <div class="fc-view">半年维度看产业趋势与宏观周期：AI算力自主可控是确定性最高的长周期主线，国内芯片份额提升将贯穿全年；地缘冲突常态化与降息周期支撑黄金、油气等实物资产；价值蓝筹长期仍有效，但风格上需等待消费与盈利拐点。</div>
+      <div class="fc-side bull"><span class="fc-tag">📈 利好 · 加仓方向</span><div class="fc-item">
+          <span class="fc-ind">国产AI芯片与半导体全链</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">云厂商预算转向国内芯片，产业趋势从主题迈向业绩</div>
+          <div class="fund-list"><span class="fund-tag">008887 华夏国证半导体芯片ETF联接A</span><span class="fund-tag">320007 诺安成长混合</span><span class="fund-tag">512480 国联安中证全指半导体产品与设备ETF</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">港股互联网与云计算</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">国产芯片替代降低算力成本，平台AI应用变现提速</div>
+          <div class="fund-list"><span class="fund-tag">513050 易方达中证海外中国互联网50ETF</span><span class="fund-tag">006327 易方达中证海外中国互联网50ETF联接A</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">黄金与油气上游</span><span class="fc-act">加仓</span>
+          <div class="fc-reason">地缘冲突长期化叠加降息周期，实物资产配置价值抬升</div>
+          <div class="fund-list"><span class="fund-tag">000216 华安黄金易ETF联接A</span><span class="fund-tag">162411 华宝标普石油天然气上游股票指数(QDII-LOF)</span></div>
+        </div></div><div class="fc-side bear"><span class="fc-tag">📉 利空 · 减仓/清仓方向</span><div class="fc-item">
+          <span class="fc-ind">影视传媒与短视频广告</span><span class="fc-act">减仓</span>
+          <div class="fc-reason">监管常态化压制内容扩张，行业盈利模式面临重构</div>
+          <div class="fund-list"><span class="fund-tag">001071 华安媒体互联网混合</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">白酒与可选消费</span><span class="fc-act">减仓</span>
+          <div class="fc-reason">库存与需求双弱，风格资金长周期偏向科技成长</div>
+          <div class="fund-list"><span class="fund-tag">161725 招商中证白酒指数A</span><span class="fund-tag">005827 易方达蓝筹精选混合</span></div>
+        </div><div class="fc-item">
+          <span class="fc-ind">海外算力代工与消费电子链</span><span class="fc-act">减仓</span>
+          <div class="fc-reason">英伟达预算转向国内，海外订单占比高的环节承压</div>
+          <div class="fund-list"><span class="fund-tag">001617 天弘中证电子指数A</span></div>
+        </div></div>
+    </div>
+    <div class="fc-disclaimer">⚠ 预测由 AI 生成，仅供参考，不构成投资建议。基金代码来自公开信息，投资前请自行核实。</div>
+  </div>
+
+  <div class="summary-box"><h3>今日投资情绪汇总</h3><div class="summary-row">
+      <span class="summary-dir">📉 利空 (2条)</span>
+      <span class="summary-ind">涉及: 国产AI算力、华为产业链、服务器与PCB、半导体设备、影视传媒、网络视听/短视频平台、数字阅读与IP、广告营销（投流买量）</span>
+    </div><div class="summary-row">
+      <span class="summary-dir">📈 利好 (10条)</span>
+      <span class="summary-ind">涉及: 固体氧化物燃料电池(SOFC)、数据中心供电与备用电源、氢能与燃料电池、电力设备、石油天然气、油服工程、黄金与贵金属、国防军工</span>
+    </div><div class="summary-row">
+      <span class="summary-dir">➖ 中性 (8条)</span>
+      <span class="summary-ind">涉及: 资产管理、保险、多元金融控股、价值蓝筹（食品饮料、银行、能源）、综合金融控股、能源与公用事业、铁路物流、日本综合商社</span>
+    </div></div>
+
+  <div class="section-title">AI 逐条分析</div>
+  <div class="card bearish">
+      <div class="card-header">
+        <span class="card-dir">📉 利空</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944761463.html" target="_blank" title="查看原文">5连板牛股紧急澄清昇腾概念</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 一只连续5个涨停的概念股发布公告，紧急澄清公司与华为昇腾/AI算力业务的实际关联度远低于市场预期，提示股价短期大幅上涨后的回调风险。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 国产AI算力、华为产业链、服务器与PCB、半导体设备</div>
+        <div class="card-row"><strong>相关公司:</strong> 拓维信息(002261)、软通动力(301236)、神州数码(000034)、高新发展(000628)、常山北明(000158)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/008887.html" target="_blank" title="查看基金详情">008887 华夏国证半导体芯片ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/007300.html" target="_blank" title="查看基金详情">007300 国联安中证全指半导体ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/001629.html" target="_blank" title="查看基金详情">001629 天弘中证计算机主题A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>澄清公告的本质，是给“题材和业绩脱节”的高位股打补丁：事件先冲击市场对昇腾概念的“关联性定价”：一家本来只占很小算力相关收入的公司，因为被贴上昇腾标签，获得连续5个涨停，估值溢价完全来自概念关联度而非订单。公告一出，关联度预期被证明低于市场假设，最先崩塌的是“预期差”，而非产业趋势本身。传导顺序通常是：①澄清股复牌后承接力骤降，成交放大而股价滞涨，游资撤退；②同板块跟风股（无实际订单、仅靠互动易问答获得“昇腾”标签）出现同步补跌；③资金从“伪昇腾”向“真昇腾”迁移，拓维信息、软通动力、神州数码这类有服务器整机、软件适配与算力运营实绩的公司相对抗跌，板块内部出现显著分化。需要注意，短期杀的是情绪溢价，中期真正决定股价的是昇腾950/超节点等新品带来的国产算力招标落地节奏、以及运营商与智算中心的资本开支兑现度。因此这类澄清更多是“板块降温、结构分化”，不构成产业逻辑的证伪。</div>
+        <div class="card-row suggestion">💡 短期: 明确回避刚澄清或仅有互动易问答背书的概念股，尤其5连板以上、换手率骤增、融资余额快速抬升的标的，不做“反抽接力”；持有相关题材仓位的，反弹即减，把止损位设在公告日开盘价下方。<br>中期: 把仓位从“概念关联”切换到“订单可验证”——重点跟踪昇腾整机份额领先的拓维信息、软通动力及国产算力软件适配商，等回调至20周均线附近分批布局；基金端用半导体/计算机ETF联接做左侧定投，避免个股踩雷风险。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612013944493270.html" target="_blank" title="查看原文">被炒SOFC概念 先导基电3连板</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 市场将先导基电归入固体氧化物燃料电池（SOFC）概念，推动其连续3日涨停；背景是AI数据中心用电激增，海外龙头Bloom Energy订单与股价共振，带动国内燃料电池主题升温。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 固体氧化物燃料电池(SOFC)、数据中心供电与备用电源、氢能与燃料电池、电力设备</div>
+        <div class="card-row"><strong>相关公司:</strong> 三环集团(300408)、潍柴动力(000338)、壹石通(688733)、Bloom Energy(BE)、先导基电(SOFC概念连板标的)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/001410.html" target="_blank" title="查看基金详情">001410 信达澳银新能源产业混合A</a><a class="fund-tag" href="https://fund.eastmoney.com/160225.html" target="_blank" title="查看基金详情">160225 国泰国证新能源汽车(LOF)</a><a class="fund-tag" href="https://fund.eastmoney.com/011102.html" target="_blank" title="查看基金详情">011102 天弘中证光伏产业指数A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>逻辑起点不在“电池”，而在“电”。AI训练集群单机柜功率从10kW级跃升至100kW级，电网接入周期长、柴油发电机碳排放高，燃气轮机与SOFC固体氧化物燃料电池成为数据中心“就地发电+高能量密度+低排放”的稀缺解；Bloom Energy今年以来因数据中心订单股价数倍上涨，这一映射被迅速搬运到A股。传导链条为：AI资本开支扩张→数据中心供电瓶颈→分布式发电（SOFC/燃气发电）需求→上游电解质粉体、连接体、电堆与系统集成订单→相关公司营收结构改善→估值重定价。国内真正具备产业位置的是三环集团的电解质隔膜与粉体、潍柴动力的燃料电池系统集成、壹石通的粉体材料配套，它们的业绩弹性有订单线索可循。风险在于，先导基电这类3连板标的更多是“概念挂靠”，SOFC业务收入占比可能极低，一旦交易所问询或公司澄清，短线资金容易踩踏；产业趋势真实，但个股兑现节奏远慢于股价。</div>
+        <div class="card-row suggestion">💡 短期: 只做“强势股次日承接”而非追涨停，3连板标的若无业绩与订单支撑，建议以观察为主，可用日内T+0降低持仓成本；同时防止连板股集体退潮时的流动性折价。<br>中期: 沿产业链挑选实质受益环节——电解质粉体与隔膜、电堆、系统集成（三环集团、潍柴动力、壹石通），把SOFC当作“数据中心电力约束”主题的中长期配置，而非纯题材；基金端可用新能源/光伏类ETF联接承接主题Beta，个股控制在总仓位15%以内。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944881413.html" target="_blank" title="查看原文">特朗普：美国已无意与伊朗达成协议</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 特朗普公开表示美国已无意与伊朗推进协议，暗示制裁与地缘对抗延续甚至升级，中东原油供给风险溢价重新抬头。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 石油天然气、油服工程、黄金与贵金属、国防军工、航空与化工</div>
+        <div class="card-row"><strong>相关公司:</strong> 中国海油(600938)、中国石油(601857)、中海油服(601808)、中曼石油(603619)、山东黄金(600547)、紫金矿业(601899)、埃克森美孚(XOM)、西方石油(OXY)、中国海洋石油(00883)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/162411.html" target="_blank" title="查看基金详情">162411 华宝标普石油天然气上游股票</a><a class="fund-tag" href="https://fund.eastmoney.com/162719.html" target="_blank" title="查看基金详情">162719 广发道琼斯美国石油开发与生产指数A</a><a class="fund-tag" href="https://fund.eastmoney.com/000216.html" target="_blank" title="查看基金详情">000216 华安黄金ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>这条新闻的真实交易标的是“原油风险溢价”，而非政治本身。链条为：美伊协议前景消失→伊朗原油出口（约150万—180万桶/日）回归市场的预期被推迟→叠加OPEC+闲置产能有限→布伦特价格中枢上移、期货曲线backwardation加深→上游油气企业实现油价与现金流上修，中国海油、中国石油这类高股息上游资产呈现“油价+红利”双击；同时油服订单与日费率滞后6—12个月受益，中海油服、中曼石油弹性更大。负向传导同样清晰：航油成本占航空公司营业成本三成以上，化工品原料端成本抬升压缩PX、聚酯、轮胎等中游毛利，航空与化工是主要受损方。此外地缘不确定性本身推升避险需求，黄金与军工获得情绪溢价。关键变量是霍尔木兹海峡是否出现实质性扰动：若仅为口头强硬，油价上行幅度有限（3—5美元），属于脉冲行情；若出现制裁执行或航运受阻，才有趋势级别机会。当前VIX回落说明市场尚未定价地缘尾部风险，这正是赔率所在。</div>
+        <div class="card-row suggestion">💡 短期: 以“油价脉冲+黄金避险”组合参与，优先选高股息上游（中国海油、中国石油）而非高Beta油服追高；同时减配航空、化纤等成本敏感板块，规避燃油成本与原料涨价的业绩下修。<br>中期: 地缘溢价难以持续，重点看伊朗出口实际量与OPEC+会议，建议油气仓位以红利逻辑持有（股息率6%以上安全垫），不赌战争；黄金作为组合对冲长期保留5%—10%仓位，基金端用油气QDII与黄金ETF联接搭配，控制单一品种不超过总仓位10%。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-strong">强影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944839890.html" target="_blank" title="查看原文">VIX恐慌指数直线跳水！特朗普最新发声</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 伴随特朗普偏温和的表态，VIX恐慌指数快速跳水，市场对短期政策与地缘冲击的担忧显著缓解，风险偏好明显回升。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 券商与互联网金融、港股互联网平台、AI与半导体、出口链</div>
+        <div class="card-row"><strong>相关公司:</strong> 中信证券(600030)、东方财富(300059)、腾讯控股(00700)、香港交易所(00388)、英伟达(NVDA)、台积电(TSM)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/270042.html" target="_blank" title="查看基金详情">270042 广发纳斯达克100ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/012348.html" target="_blank" title="查看基金详情">012348 天弘恒生科技指数A</a><a class="fund-tag" href="https://fund.eastmoney.com/006327.html" target="_blank" title="查看基金详情">006327 易方达中证海外中国互联网ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>VIX是“不确定性价格”，它的跳水意味着期权市场为尾部风险支付的成本骤降，背后是波动率目标基金、CTA与风险平价策略的机械性加仓。传导路径：VIX回落→风险预算上升→被动与量化资金提高股票仓位→高Beta资产（纳指、半导体、港股科技）弹性最大→外资风险偏好回暖→北向与南向资金回流中国资产→A股券商（成交额与两融放量）、港股互联网（估值对美元流动性最敏感）跟随修复。这条链条的特殊意义在于“跨市场共振”：纳指+1.31%、科创50+1.90%已是同一逻辑的两端——全球资金在重新定价“AI资本开支的确定性”，而把地缘与政策噪音暂时归入“可忽略”。但需警惕波动率的均值回归特性：VIX在极低位时，任何一次意外表态都能引发3—5倍的反向放大，因此这轮risk-on更适合“跟随趋势”而非“重仓压注”，尤其对杠杆与高估值成长股要保持仓位纪律。</div>
+        <div class="card-row suggestion">💡 短期: 顺势加仓高Beta方向，优先港股科技（腾讯、港交所）与A股券商（中信证券、东方财富），赚“情绪修复+成交放量”的钱；同时买入或用期权对冲VIX极端低位后的反弹风险，避免满仓裸露。<br>中期: 波动率低位往往对应风险偏好高点，建议分批而非一次性建仓，把纳指与恒生科技ETF联接作为核心底仓做定投，A股用科创50/半导体弹性仓增强；一旦VIX回升至20以上，视为中期加仓窗口而非恐慌信号。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944620756.html" target="_blank" title="查看原文">美股收涨 道指日线6连涨</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 美股三大指数集体收涨，道指实现日线6连涨，纳指涨1.31%领涨，显示美国经济韧性与AI主线重新主导市场，全球风险资产情绪外溢。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> AI算力与半导体、消费电子与出口链、外资重仓核心资产、港股科技</div>
+        <div class="card-row"><strong>相关公司:</strong> 英伟达(NVDA)、微软(MSFT)、苹果(AAPL)、立讯精密(002475)、宁德时代(300750)、贵州茅台(600519)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/050025.html" target="_blank" title="查看基金详情">050025 博时标普500ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/270042.html" target="_blank" title="查看基金详情">270042 广发纳斯达克100ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/000961.html" target="_blank" title="查看基金详情">000961 天弘沪深300ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>道指6连涨+纳指领涨的组合，说明这轮上涨不是单纯的“防御性轮动”，而是“经济不衰退+AI资本开支继续”的双重定价。传导链有三条：①产业映射链——纳指AI算力股上涨→A股算力硬件（PCB、光模块、服务器、液冷）、半导体设备获得估值锚，科创50单日+1.90%已部分反映；②资金链条——美股上涨往往伴随美元指数与美债收益率的结构性变化，若上涨由“降息预期+盈利上修”驱动，则外资对中国资产的配置意愿提升，沪深300、恒生科技受益；③情绪链条——隔夜美股收红提高A股开盘风险偏好，主题股（算力、机器人、创新药）活跃度抬升。但要注意A股当日的“分化信号”：沪深300逆势微跌0.15%而科创50大涨1.9%，说明增量资金集中在成长主题，权重蓝筹被抽血——这是“结构性risk-on”而非全面牛市，跟涨应聚焦主线而非指数。</div>
+        <div class="card-row suggestion">💡 短期: 顺应“外盘强+成长占优”的组合，重点做算力硬件与半导体设备的方向性交易，回避滞涨的权重蓝筹；若A股开盘高开超过0.8%且成交未放大，宜在冲高时减仓而非追高。<br>中期: 美股连涨后的估值并不便宜，需以防回撤为前提配置——用标普500/纳指ETF联接做海外底仓（占比不超20%），A股端以沪深300ETF联接承接蓝筹补涨、科创50捕捉成长弹性，形成“哑铃”结构，避免单一市场集中风险。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944645762.html" target="_blank" title="查看原文">沃伦·巴菲特去世 享年96岁</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 伯克希尔·哈撒韦于当地时间12月1日公告，沃伦·巴菲特平静离世，享年96岁。全球价值投资的旗手正式谢幕，市场第一时间关注伯克希尔股价与“巴菲特溢价”是否消退。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 资产管理、保险、多元金融控股、价值蓝筹（食品饮料、银行、能源）</div>
+        <div class="card-row"><strong>相关公司:</strong> 伯克希尔哈撒韦-B(BRK.B)、可口可乐(KO)、美国运通(AXP)、西方石油(OXY)、苹果(AAPL)、招商银行(600036)、中国平安(601318)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/005827.html" target="_blank" title="查看基金详情">005827 易方达蓝筹精选混合</a><a class="fund-tag" href="https://fund.eastmoney.com/519069.html" target="_blank" title="查看基金详情">519069 汇添富价值精选混合A</a><a class="fund-tag" href="https://fund.eastmoney.com/050025.html" target="_blank" title="查看基金详情">050025 博时标普500ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>事件本质是“关键人风险”的集中释放，而非基本面恶化。传导链为：巴菲特去世→市场对伯克希尔“后巴菲特时代”资本配置能力重新定价→伯克希尔相对净资产的估值溢价（历史上约1.4-1.6倍PB）存在收敛压力→持有大量伯克希尔股票的美股机构与散户可能阶段性减仓，短期拖累BRK.B并小幅外溢至其重仓股（苹果、可口可乐、美国运通、西方石油）→同时市场会重新审视其长期“永不卖出”的核心持仓是否被减持，带来个别权重股波动。对A股与港股影响偏情绪层面：价值投资符号消退可能短期削弱红利、低估值蓝筹的“信仰溢价”，但A股定价主要仍由国内流动性与政策主导，实质冲击有限，更多是风格层面的心理扰动与外资风险偏好短暂收敛。</div>
+        <div class="card-row suggestion">💡 短期：不宜因人物事件追涨杀跌，重点观察BRK.B在消息公布后1-2周内成交量与相对净值折溢价的收敛幅度；若溢价快速压缩至1.3倍PB附近，反而是长期资金的关注窗口。A股价值蓝筹若因情绪下挫且基本面未变，属错杀。<br>中期：把注意力放回继任者格雷格·阿贝尔的资本配置动作（回购力度、现金储备投向、是否延续不分红政策），这是判断伯克希尔长期估值中枢的关键；对A股、港股而言，真正的驱动仍是国内盈利与政策，建议以高股息+现金流稳健资产作为底仓，而非参与消息博弈。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-weak">弱影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944881747.html" target="_blank" title="查看原文">巴菲特96载传奇落幕 留下的不只是伯克希尔</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 媒体系统回顾巴菲特从奥马哈男孩到“股神”的一生，强调其留下的不只是万亿市值帝国，还有保险浮存金模式、股东信文化与长期主义方法论。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 保险、综合金融控股、能源与公用事业、铁路物流、日本综合商社</div>
+        <div class="card-row"><strong>相关公司:</strong> 伯克希尔哈撒韦-B(BRK.B)、雪佛龙(CVX)、西方石油(OXY)、苹果(AAPL)、中国神华(601088)、汇丰控股(00005)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/005827.html" target="_blank" title="查看基金详情">005827 易方达蓝筹精选混合</a><a class="fund-tag" href="https://fund.eastmoney.com/000071.html" target="_blank" title="查看基金详情">000071 华夏沪港通恒生ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/270042.html" target="_blank" title="查看基金详情">270042 广发纳斯达克100指数A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>这条新闻的资本市场意义在于“模式传承”而非“事件冲击”。伯克希尔的核心竞争力是低成本保险浮存金+极低杠杆+长期持有的复利结构，其继任安排早已明确（阿贝尔接任CEO，投资端由托德·康姆斯与泰德·韦施勒分担），因此公司治理的连续性较强，短期股价冲击小于2012年“巴菲特健康”类传闻时期。传导链：创始人离世→市场对“浮存金成本优势+极端克制并购”的文化能否延续存疑→若继任者更积极使用现金（如提高分红或大规模并购），将改变伯克希尔的估值模型，从“类债券的低波动复利资产”转向更接近普通金融控股公司→波动率上升、估值溢价下降；对产业链而言，其重仓的能源（雪佛龙、西方石油）、铁路与公用事业资产若被重新评估或减持，将带来相关板块的边际卖压。对A股港股影响间接，主要通过外资对中国高股息、类债资产的比价体系传导。</div>
+        <div class="card-row suggestion">💡 短期：关注伯克希尔后续关于现金使用（当前现金类资产规模庞大）与回购的表态，这是判断其估值溢价能否维持的核心变量；重仓的能源股若出现情绪性下跌，可视作中期布局机会而非趋势逆转。<br>中期：把“伯克希尔模式”作为筛选标准——高现金流、低资本开支、管理层克制、有持续回购或分红能力的公司，在A股与港股对应的是公用事业、能源、交运与优质银行，建议以红利再投资的方式做长期底仓配置，而非以事件驱动方式交易。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-weak">弱影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944897495.html" target="_blank" title="查看原文">巴菲特十大投资箴言</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 媒体梳理巴菲特十大投资箴言，核心仍是“能力圈、安全边际、长期持有、别与时间为敌”，在指数处于相对高位、题材轮动加快的当下引发广泛共鸣。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 价值蓝筹（白酒、银行、公用事业）、红利低波、公募基金（价值风格）</div>
+        <div class="card-row"><strong>相关公司:</strong> 贵州茅台(600519)、长江电力(600900)、中国神华(601088)、招商银行(600036)、中国移动(600941)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/005827.html" target="_blank" title="查看基金详情">005827 易方达蓝筹精选混合</a><a class="fund-tag" href="https://fund.eastmoney.com/110011.html" target="_blank" title="查看基金详情">110011 易方达优质精选混合</a><a class="fund-tag" href="https://fund.eastmoney.com/519069.html" target="_blank" title="查看基金详情">519069 汇添富价值精选混合A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>这是一条典型的“情绪与资金风格”新闻。当前市场结构是科创50单日大涨1.90%、AI与算力题材交易拥挤，而上证仅涨0.40%、沪深300反而微跌0.15%，说明增量资金正集中在成长赛道、价值板块被抽血。巴菲特箴言的集中传播→会强化机构与个人投资者对“估值纪律、安全边际”的关注→在题材股高位波动放大时，部分资金可能从高估值成长向低估值高股息资产做再平衡→对应白酒、公用事业、能源、运营商等现金流稳定板块获得阶段性增量买盘，同时价值风格基金的申购与净流入有望改善。但需清醒：这类“信仰类”新闻的传导力度弱、持续期短，通常只带来1-2周的风格摆动，真正的风格切换仍需盈利增速差与利率环境配合。</div>
+        <div class="card-row suggestion">💡 短期：若AI算力主线出现放量滞涨或高位跳水，可关注低估值红利资产的补涨与防御属性，作为组合的波动对冲；但要避免把“箴言热”当作板块启动信号。<br>中期：坚持“能力圈+安全边际”的框架，对已大幅透支未来两年业绩的题材股设好止盈纪律，把仓位重心放在自由现金流充沛、分红可持续、估值处于历史中低分位的资产；同时以定投方式参与成长赛道，用时间平滑高估值风险，而不是在情绪高点一次性重仓。</div>
+      </div>
+    </div><div class="card bearish">
+      <div class="card-header">
+        <span class="card-dir">📉 利空</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612013944540634.html" target="_blank" title="查看原文">广电总局部署微短剧专项治理</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 广电总局部署微短剧专项治理，重点整治内容低俗、违规投流、诱导付费与未成年人保护等问题，行业将从“野蛮增长”转向持证合规、内容提质阶段。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 影视传媒、网络视听/短视频平台、数字阅读与IP、广告营销（投流买量）</div>
+        <div class="card-row"><strong>相关公司:</strong> 中文在线(300364)、掌阅科技(603533)、华策影视(300133)、芒果超媒(300413)、快手-W(01024)、阅文集团(00772)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/004752.html" target="_blank" title="查看基金详情">004752 广发中证传媒ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/012768.html" target="_blank" title="查看基金详情">012768 华夏中证动漫游戏ETF发起式联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/164906.html" target="_blank" title="查看基金详情">164906 交银施罗德中证海外中国互联网指数(QDII-LOF)</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>传导链清晰：专项治理→违规小程序与低质内容批量下架、投流素材审核趋严、付费模式（诱导充值、“9.9元解锁”类）被规范→短期行业有效供给与投放转化率下降，买量成本上升、ROI承压→中小制作方与依靠投流变现的MCN加速出清，收入端在1-2个季度内承压→二级市场上，短剧概念股（数字阅读IP、影视制作、营销代理）首先遭遇“预期杀”，高弹性的小市值标的回撤幅度更大。但中期逻辑是“供给出清+牌照门槛提升”利好头部：具备内容审核能力、持证资质（广播电视节目制作经营许可证）、与平台深度绑定的上市公司将获得份额提升，行业从“流量生意”回归“内容生意”，毛利率与回款质量改善。港股快手、阅文等平台方短期面临内容供给波动，但合规化对其长期生态与广告变现效率反而是正向的，属于“短空长多”。</div>
+        <div class="card-row suggestion">💡 短期：回避纯题材、无自有IP、收入高度依赖投流变现的小市值短剧概念股，1-2周内板块大概率出现情绪性回调；若已持仓，建议降低仓位、不接反弹第一波。<br>中期：1-3个月跟踪两项指标——持证备案剧目数量与头部平台分账规则变化，等待治理细则落地、行业出清接近尾声时，再布局具备IP储备与合规能力的头部影视、数字阅读及平台公司；同时警惕“治理结束即利好出尽”的反向风险，建议以分批左侧方式建仓传媒指数基金而非个股。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-strong">强影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944786725.html" target="_blank" title="查看原文">DeepSeek验证昇腾推理能力</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 DeepSeek公开验证了模型在华为昇腾平台上的推理能力，意味着国产AI芯片在真实大模型推理场景中可用性获头部厂商背书，国产算力从“能跑”走向“好用”。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 半导体（AI芯片）、AI服务器与整机、算力租赁/IDC、国产软件与大模型生态、先进封装与半导体设备</div>
+        <div class="card-row"><strong>相关公司:</strong> 拓维信息(002261)、神州数码(000034)、软通动力(301236)、中科曙光(603019)、海光信息(688041)、寒武纪(688256)、中芯国际(00981)、英伟达(NVDA)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/008887.html" target="_blank" title="查看基金详情">008887 华夏国证半导体芯片ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/007300.html" target="_blank" title="查看基金详情">007300 国联安中证全指半导体ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/320007.html" target="_blank" title="查看基金详情">320007 诺安成长混合</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>这是当天最具产业穿透力的新闻。传导链为：DeepSeek（国内最具影响力的开源模型方）在昇腾上完成推理验证→证明国产芯片在推理侧的算子适配、显存带宽、集群通信已能满足商用要求→对下游客户（政企、运营商、金融、互联网）而言，“国产算力可用”降低了采购决策的政治与供应链风险→昇腾服务器与一体机订单加速落地→硬件伙伴（整机、板卡、系统集成）收入与在手订单率先兑现→再向上游传导至先进封装、存储（HBM替代方案）、电源与散热、半导体设备与材料，形成“推理需求→国产芯片放量→晶圆代工与封测扩产”的链式扩张。同时，推理侧国产化替代会压缩英伟达在中国区推理市场的份额，构成对其中国收入的边际利空，但全球AI训练需求仍强，整体影响有限。当日科创50大涨1.90%、显著强于沪深300的-0.15%，正是资金对这一逻辑的直接定价，说明国产算力已成为当前A股最强的产业主线之一。</div>
+        <div class="card-row suggestion">💡 短期：1-2周内国产算力、昇腾产业链仍是资金主攻方向，但需注意科创50单日近2%的涨幅已含较高预期，建议以回调不破关键均线为介入条件，避免在情绪高潮追高；可优先选择有真实订单、能兑现收入的整机与系统集成环节。<br>中期：1-3个月核心跟踪三项验证——昇腾新一代芯片产能与良率、头部互联网与运营商招标中昇腾占比、以及软件生态（CANN、算子库）适配进度；确认订单与业绩兑现后再加仓，同时用半导体指数基金分散个股技术路线风险，并对英伟达中国区收入敞口较高的标的保持审慎。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-strong">强影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023944642777.html" target="_blank" title="查看原文">算力链再迎催化 资金加仓13股(名单)</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 东方财富报道算力产业链再现催化，主力资金集中加仓13只算力相关个股，指向AI服务器、光模块、液冷散热等硬件环节。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 光模块/光通信、AI服务器与算力整机、液冷温控、PCB与高速铜连接、IDC与算力租赁</div>
+        <div class="card-row"><strong>相关公司:</strong> 中际旭创(300308)、新易盛(300502)、天孚通信(300394)、浪潮信息(000977)、工业富联(601138)、英维克(002837)、沪电股份(002463)、紫光股份(000938)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/001513.html" target="_blank" title="查看基金详情">001513 易方达信息产业混合A</a><a class="fund-tag" href="https://fund.eastmoney.com/001630.html" target="_blank" title="查看基金详情">001630 天弘中证计算机主题A</a><a class="fund-tag" href="https://fund.eastmoney.com/001617.html" target="_blank" title="查看基金详情">001617 天弘中证电子A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>逻辑链条：AI训练与推理需求持续扩张，国内云厂商、运营商与地方智算中心资本开支上修，而高端海外芯片供给受限、国产芯片加速替代，共同推动算力集群（超节点、万卡集群）集中建设。集群建设首先拉动800G/1.6T光模块与光引擎、高速交换机、液冷散热与服务器整机订单，相关厂商在手订单与排产能见度显著提升；订单转化为收入与毛利改善，中际旭创、新易盛、天孚通信等业绩与盈利预测上修，英维克受益液冷渗透率从风冷向冷板式跃升；业绩确定性增强后资金提前抢跑估值切换，主力加仓又形成正反馈，带动PCB、铜连接、电源等二线品种轮动补涨。风险在于板块拥挤度高、涨幅已大，任何海外资本开支指引下修或光模块价格战信号都会放大回撤。</div>
+        <div class="card-row suggestion">💡 短期(1-2周)：不追涨停与放量急拉的二线标的，优先在回踩5日/10日均线时分批参与光模块与液冷龙头，单票仓位不超过总仓位的10%-15%，严格设8%左右的止损位，同时跟踪两市成交额、融资余额与北向资金变化，若出现放量滞涨即降低仓位兑现收益。<br>中期(1-3个月)：以“卖铲子”的核心硬件资产（光模块+液冷+服务器整机）为主要配置，仓位控制在成长风格资产的40%以内，以季度业绩与在手订单作为持有验证；若海外云厂商capex指引下修、光模块报价下行或国产芯片交付受阻，则逐步向低估值算力运营与运营商红利资产切换。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-strong">强影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023945300392.html" target="_blank" title="查看原文">科创50指数收盘涨近2% 华为昇腾概念股掀涨停潮</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 科创50指数收盘涨1.90%，华为昇腾产业链个股集体涨停，成为当日A股最强主线。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 国产AI芯片、算力整机与服务器、信创与国产软件适配、先进封装与半导体设备</div>
+        <div class="card-row"><strong>相关公司:</strong> 寒武纪(688256)、海光信息(688041)、中芯国际(688981)、拓维信息(002261)、神州数码(000034)、高新发展(000628)、软通动力(301236)、四川长虹(600839)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/011612.html" target="_blank" title="查看基金详情">011612 华夏上证科创板50成份ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/012348.html" target="_blank" title="查看基金详情">012348 华夏国证半导体芯片ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/008281.html" target="_blank" title="查看基金详情">008281 国泰CES半导体芯片行业ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>逻辑链条：市场交易主线已从“国产算力预期”切换到“国产算力订单落地”。华为昇腾新一代芯片与超节点集群方案放量，带动整机代工、光互联、电源与软件迁移适配需求，昇腾生态伙伴（整机厂、行业集成商、算法适配商）订单弹性最大；科创板半导体与AI权重占比高，指数上涨直接触发科创50ETF等被动产品的资金申购，被动资金再买入成分股，形成“股价上涨—ETF申购—成分股再上涨”的正循环，进一步放大指数弹性。同时该主线带动创业板、深成指的科技成长情绪修复。风险点在于多数概念股当期业绩尚未兑现，估值靠叙事与订单预期支撑，一旦成交量萎缩或事件性催化结束，回撤幅度同样可观。</div>
+        <div class="card-row suggestion">💡 短期(1-2周)：可用科创50ETF联接或半导体ETF联接做“打包式”参与，避免个股选择风险，情绪高潮日不追、分歧回踩日加仓；概念龙头若连续两日缩量滞涨，及时减半仓。<br>中期(1-3个月)：订单可验证的整机与芯片公司优先于纯概念股，重点跟踪昇腾出货量、运营商招标结果与信创采购节奏；若国产芯片交付不及预期或英伟达对华限制阶段性放松，需下调该主线仓位权重，转向业绩确定性更强的半导体设备与材料。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-strong">强影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023945247138.html" target="_blank" title="查看原文">消息称腾讯、阿里、字节将英伟达预算转向国内芯片</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 有消息称腾讯、阿里巴巴、字节跳动正把原计划采购英伟达芯片的预算转向国产AI芯片，标志大厂采购策略出现实质性调整。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 国产AI芯片、先进制程代工与先进封装、半导体设备与材料、HBM与存储、云计算与互联网平台</div>
+        <div class="card-row"><strong>相关公司:</strong> 寒武纪(688256)、海光信息(688041)、中芯国际(688981)、华虹半导体(01347)、北方华创(002371)、中微公司(688012)、澜起科技(688008)、腾讯控股(00700)、阿里巴巴(09988)、英伟达(NVDA)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/007300.html" target="_blank" title="查看基金详情">007300 国联安中证全指半导体产品与设备ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/008281.html" target="_blank" title="查看基金详情">008281 国泰CES半导体芯片行业ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/012348.html" target="_blank" title="查看基金详情">012348 华夏国证半导体芯片ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>逻辑链条：这是国产算力从“政策补贴驱动”转向“商业采购驱动”的关键信号。腾讯、阿里、字节是国内最大的AI算力买家，其预算从英伟达迁移，意味着国产芯片需求由小批量验证升级为规模化集采：一方面寒武纪、海光信息及昇腾链条获得大额订单能见度，收入确认节奏从“零星招标”变成“年度框架采购”；另一方面，国产芯片普遍依赖本土代工与先进封装，中芯国际、华虹的成熟与先进产能趋紧、议价能力上升，进而拉动北方华创、中微公司等设备与材料资本开支，澜起科技等配套接口芯片同步受益。反向上，英伟达中国区数据中心收入预期面临下修，其估值溢价受挤压。风险在于大厂实际采购节奏、软件生态迁移成本与产能爬坡速度仍存不确定性，传闻落地进度可能低于预期。</div>
+        <div class="card-row suggestion">💡 短期(1-2周)：消息面驱动的情绪修复概率较大，可参与国产算力芯片与代工环节，但需警惕“传闻兑现即出货”的规律，建议涨幅超20%的标的先锁定部分利润。<br>中期(1-3个月)：以“谁能拿到互联网大厂实际订单”为核心筛选标准，重点关注三季报与年报中的预收、合同负债及产能指引；若国产芯片在推理场景大规模替代得到确认，可提升半导体设备与先进封装配置比例；对英伟达相关产业链（光模块海外链）需评估订单结构变化带来的估值再平衡。</div>
+      </div>
+    </div><div class="card bullish">
+      <div class="card-header">
+        <span class="card-dir">📈 利好</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://finance.eastmoney.com/a/202612023945304750.html" target="_blank" title="查看原文">国务院国资委：组建中国特种化工集团有限公司</a>
+        <span class="card-source">东方财富</span>
+      </div>
+      <div class="card-summary">📰 国务院国资委宣布组建中国特种化工集团有限公司，推动特种化工领域央企专业化整合，聚焦高端氟化工、电子特气、航空化工材料等高壁垒环节。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 特种化工、氟化工与含氟材料、电子特气与半导体材料、军工航空材料、化工新材料</div>
+        <div class="card-row"><strong>相关公司:</strong> 昊华科技(600378)、中化国际(600500)、扬农化工(600486)、巨化股份(600160)、东岳集团(00189)、三美股份(603379)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/090018.html" target="_blank" title="查看基金详情">090018 大成新锐产业混合</a><a class="fund-tag" href="https://fund.eastmoney.com/002910.html" target="_blank" title="查看基金详情">002910 易方达供给改革混合</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>逻辑链条：组建中国特种化工集团是央企专业化整合的延续（此前已有中国中化与中国化工合并、稀土与航运汽车集团重组）。特种化工涵盖含氟聚合物、电子特气、航空密封与军工配套材料、高端助剂等“卡脖子”环节，行业特点是品类多、单品种市场小但壁垒极高、国产化率低。集团化整合后：一是减少同业竞争与重复投资，统一对外议价和出口报价，改善氟化工等品种的周期波动；二是集中承接国家专项、军工配套与半导体材料国产化订单，提升研发投入强度；三是市场通常演绎“资产注入/股权划转”预期，被划入新集团的上市平台估值获得溢价，未上市的优质资产存在注入想象空间。但整合初期多为集团层面挂牌，具体股权划转与注入方案落地时间不确定，短期偏主题交易，业绩兑现需1-2年甚至更久。</div>
+        <div class="card-row suggestion">💡 短期(1-2周)：以事件驱动的主题参与为主，优先选择与集团业务高度重合、市值弹性适中的氟化工与电子特气标的，快进快出，不做重仓长持，避免在消息发酵次日一字板追高。<br>中期(1-3个月)：跟踪集团挂牌后的资产划转公告、下属上市公司股权变动与同业竞争解决承诺，若出现明确的资产注入方案则提升仓位；同时关注氟化工产品价格、半导体材料国产替代订单等基本面验证指标，缺乏实质进展则回归行业景气度定价。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-weak">弱影响</span>
+        <a class="card-news-link" href="https://sports.sina.com.cn/l/2026-11-23/doc-inizszeh8356149.shtml" target="_blank" title="查看原文">新浪彩票名家大乐透第26133期推荐汇总</a>
+        <span class="card-source">新浪财经</span>
+      </div>
+      <div class="card-summary">📰 新浪彩票发布大乐透第26133期名家推荐汇总，属媒体常规栏目，内容为号码推荐与热点速览。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 彩票/体育传媒（仅题材性关联）</div>
+        <div class="card-row"><strong>相关公司:</strong> 鸿博股份(002229)、中体产业(600158)</div>
+        
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>逻辑链条：该类新闻属于媒体日常内容运营栏目，不涉及政策变化、牌照发放、销量数据或渠道扩张，因此不存在“事件—行业供需—公司盈利—股价”的有效传导。理论上的关联路径仅为：彩票销售热度上升→彩票印刷与终端设备需求增加→鸿博股份等印刷与设备商业绩改善→股价反应；或体育彩票公益金增长→体育产业投入增加→中体产业受益。但号码推荐栏目本身既不改变销量趋势，也不构成政策催化，且彩票销售数据通常按月度由财政部公布，具有滞后性。因此该信息对资本市场属于噪声，不应作为交易信号；真正需要跟踪的是互联网售彩政策是否放开、彩票品种审批与月度销量数据。</div>
+        <div class="card-row suggestion">💡 短期(1-2周)：无需因该新闻调整仓位，若彩票板块因其他政策或销量数据异动放量，可视为短线题材而非趋势机会，控制参与比例。<br>中期(1-3个月)：彩票主题的实质变量在于互联网售彩政策与月度销量增速，建议只在财政部公布销量超预期或牌照政策松动时再评估鸿博股份、中体产业等标的，其余时间以回避为主。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-weak">弱影响</span>
+        <a class="card-news-link" href="https://sports.sina.com.cn/l/2026-11-30/doc-inkanhcq3667922.shtml" target="_blank" title="查看原文">胜负彩26176期欧洲四大机构最新数据(14:00)</a>
+        <span class="card-source">新浪财经</span>
+      </div>
+      <div class="card-summary">📰 新浪彩票发布胜负彩26176期威廉、立博、365、伟德四家欧洲主流机构的胜平负赔率与让球盘数据，为彩民判断英超等赛事结果提供参考。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 体育彩票（竞彩）、互联网彩票服务、体育赛事运营、传媒数据服务</div>
+        <div class="card-row"><strong>相关公司:</strong> 中体产业(600158)、鸿博股份(002229)、姚记科技(002605)、人民网(603000)、天音控股(000829)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/004752.html" target="_blank" title="查看基金详情">004752 广发中证传媒ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/000083.html" target="_blank" title="查看基金详情">000083 汇添富消费行业混合</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>赔率数据本身属于信息中介产品，不直接改变任何上市公司的收入与成本，因此对资本市场的传导非常弱，只能沿“赛事热度上升→竞彩投注量与返奖规模扩大→彩票终端硬件、系统及代销渠道收入提升”这一链条缓慢传导。若英超、德甲等欧洲主流联赛关注度持续走高，竞彩销量回升会边际改善福彩、体彩系统供应商（如鸿博股份的彩票印刷与终端机、天音控股旗下穗彩科技的彩票系统）以及人民网旗下互联网彩票信息平台的业务量，但这些收入在上市公司总营收中占比普遍偏低，且彩票销售受监管政策与返奖比例约束，弹性有限。对二级市场而言，此类赔率汇总属于典型的“赛事资讯噪声”，只在体育、传媒板块出现主题炒作时被顺带提及，无法形成独立行情驱动力。</div>
+        <div class="card-row suggestion">💡 短期: 不建议因单期胜负彩数据做任何交易决策，此类信息不具备可交易性。若确实关注体育彩票主题，可在大型赛事（世界杯、欧洲杯）窗口期前观察竞彩销量数据再择机参与。<br>中期: 博彩与彩票主题的投资价值取决于监管政策而非赛事数据，建议跟踪互联网彩票政策口径变化及体彩销量月度数据，仓位控制在主题配置的10%以内，优先选择现金流稳定的彩票印刷与系统供应商，回避纯概念炒作标的。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-weak">弱影响</span>
+        <a class="card-news-link" href="https://sports.sina.com.cn/l/2026-11-30/doc-inkanhcq3667844.shtml" target="_blank" title="查看原文">中国足球彩票胜负彩26176期澳盘最新赔率(14:00)</a>
+        <span class="card-source">新浪财经</span>
+      </div>
+      <div class="card-summary">📰 新浪彩票披露胜负彩26176期澳门盘口贴水、让球及胜平负赔率，涉及切尔西vs水晶宫等英超场次，反映博彩市场对赛果的资金定价。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 澳门博彩（赌场与中介）、体育竞彩、赛事数据分析、港股博彩娱乐</div>
+        <div class="card-row"><strong>相关公司:</strong> 银河娱乐(00027.HK)、金沙中国有限公司(01928.HK)、澳博控股(00880.HK)、中体产业(600158)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/000071.html" target="_blank" title="查看基金详情">000071 华夏恒生ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/004752.html" target="_blank" title="查看基金详情">004752 广发中证传媒ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>澳门盘口赔率是博彩市场资金定价的结果而非原因，其经济含义在于反映市场对英超等赛事结果的概率预期，本身不改变澳门赌场的VIP与中场业务量。传导路径需经过“赛事密集度与投注额→博彩运营商毛收入(GGR)→澳门博彩税收与运营商季度财报”这一长链条，而当前披露的仅是单期足彩场次的让球数据，对银河娱乐、金沙中国、澳博控股的业绩影响可忽略不计。真正决定港股博彩板块估值的是澳门月度GGR增速、内地赴澳签注政策与贵宾厅业务恢复情况，而非某期胜负彩赔率。对A股而言，仅竞彩销售渠道可能因赛事热度获得边际流量，但同样不构成业绩变量。</div>
+        <div class="card-row suggestion">💡 短期: 无需基于单期盘口数据操作。若想参与博彩复苏逻辑，应等待澳门月度GGR数据与节假日客流数据公布后再决策，避免被赛事资讯误导交易。<br>中期: 港股博彩股的核心变量是内地出境游政策与澳门非博彩转型进度，建议以澳门GGR同比增速为跟踪指标，采取分批建仓、逢回调配置的策略，主题仓位不超过总仓位的5%-8%，并注意政策与汇率双重风险。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-weak">弱影响</span>
+        <a class="card-news-link" href="https://sports.sina.com.cn/l/2026-12-02/doc-inkatmfe6943048.shtml" target="_blank" title="查看原文">新浪彩票双色球名家第26139期推荐汇总</a>
+        <span class="card-source">新浪财经</span>
+      </div>
+      <div class="card-summary">📰 新浪彩票汇总11位名家对双色球第26139期红蓝球的推荐号码与“最热一注”，属于纯娱乐性选号参考内容。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 福利彩票、互联网彩票信息服务、传媒内容流量</div>
+        <div class="card-row"><strong>相关公司:</strong> 人民网(603000)、鸿博股份(002229)、中体产业(600158)、姚记科技(002605)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/004752.html" target="_blank" title="查看基金详情">004752 广发中证传媒ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/000083.html" target="_blank" title="查看基金详情">000083 汇添富消费行业混合</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>双色球名家推荐属于典型的内容流量产品，其商业逻辑是“内容吸引流量→平台广告与会员变现”，与彩票销量之间只有极其间接的相关性。可能的传导路径为：推荐内容提升彩民参与热情→福彩单期销量小幅波动→彩票终端设备与系统维护需求微增→鸿博股份、天音控股等供应商订单边际改善；或内容平台流量上升→人民网等传媒类公司广告收入改善。但双色球单期销量波动主要受奖池累积与派奖活动驱动，与“名家推荐”几乎无因果关系，且上述彩票相关业务在上市公司营收中占比很小（多数公司彩票业务占比不足10%），无法形成业绩弹性，更不构成对股价的有效驱动。</div>
+        <div class="card-row suggestion">💡 短期: 此类内容不构成任何投资依据，不建议参与所谓“彩票概念”短线炒作，历史上该主题多为一日游行情，追高易被套。<br>中期: 若看好传媒内容平台的流量变现，应以用户时长、广告刊例价与付费率为核心跟踪指标，而非彩票推荐内容；彩票产业链仅适合作为极小仓位的主题观察仓，且需回避业绩连续亏损、彩票业务已边缘化的小市值标的。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-mid">中影响</span>
+        <a class="card-news-link" href="https://www.bbc.co.uk/news/articles/c5y4jxy0lj0jo?at_medium=RSS&at_campaign=rss" target="_blank" title="查看原文">From Omaha to ukuleles: What set billionaire Buffett apart from the super-rich</a>
+        <span class="card-source">BBC商业</span>
+      </div>
+      <div class="card-summary">📰 BBC在伯克希尔哈撒韦公告沃伦·巴菲特于2026年12月1日去世后发文回顾，称其朴实的表达方式与生活方式使其区别于其他超级富豪；巴菲特享年96岁，公司已由格雷格·阿贝尔接任CEO。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 保险、多元金融控股、价值蓝筹（高股息）、新能源车、消费电子、日本商社</div>
+        <div class="card-row"><strong>相关公司:</strong> 伯克希尔哈撒韦(BRK.A/BRK.B)、苹果(AAPL)、比亚迪(002594/01211.HK)、中国平安(601318)、长江电力(600900)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/005827.html" target="_blank" title="查看基金详情">005827 易方达蓝筹精选混合</a><a class="fund-tag" href="https://fund.eastmoney.com/270042.html" target="_blank" title="查看基金详情">270042 广发纳斯达克100指数A</a><a class="fund-tag" href="https://fund.eastmoney.com/161005.html" target="_blank" title="查看基金详情">161005 富国天惠精选成长混合A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>核心传导在于“关键人溢价”的重定价：伯克希尔的估值长期包含市场对巴菲特资产配置能力与资本配置纪律的信任溢价，其逝世意味着这部分溢价需要被重新定价，短期BRK.A/BRK.B可能因情绪与保险浮存金策略不确定性承压，同时公司持有创纪录规模的现金与美国短债，市场会预期阿贝尔时代是否加大回购或加速派息，这直接影响美股大盘价值股的资金流向。第二层传导至持仓：伯克希尔对苹果的巨额持仓与对日本五大商社的持股是市场“跟随交易”的锚，若市场担忧继任者调整仓位，苹果及日本商社股会出现事件性波动；比亚迪方面，伯克希尔已大幅减持，情绪冲击有限但象征意义仍在。第三层传导至A股与港股：巴菲特逝世会强化“长期主义、现金流、护城河”的投资叙事，边际利好高股息蓝筹与保险资金配置逻辑，对纯主题炒作形成温和压制。</div>
+        <div class="card-row suggestion">💡 短期: 关注伯克希尔公告的资本配置动作（回购授权、特别股息、持仓13F变化），短期不宜追高BRK.B，若因情绪出现5%以上回调可考虑分批接回；A股端可关注高股息央企与保险板块的情绪性轮动，但不建议以此为逻辑重仓。<br>中期: 将伯克希尔视为“全球价值风格风向标”，重点跟踪阿贝尔上任后的三年资本配置框架与保险浮存金成本变化；A股/港股方面坚持以自由现金流与股东回报率为选股核心，通过蓝筹型基金分散个股风险，单一事件主题仓位不宜超过总仓位的10%。</div>
+      </div>
+    </div><div class="card neutral">
+      <div class="card-header">
+        <span class="card-dir">➖ 中性</span>
+        <span class="badge badge-weak">弱影响</span>
+        <a class="card-news-link" href="https://sports.sina.com.cn/l/2026-12-02/doc-inkatexh6993019.shtml" target="_blank" title="查看原文">精选足篮专家:英超大师中足彩1等16万 王云迪擒14万</a>
+        <span class="card-source">新浪财经</span>
+      </div>
+      <div class="card-summary">📰 新浪彩票称12月2日竞彩开售英超、德国杯、西甲等赛事，胜负彩第26176期当晚22点停售，并展示专家命中头奖16万、14万的战绩以吸引用户跟单。</div>
+      <div class="card-body">
+        <div class="card-row"><strong>影响行业:</strong> 体育竞彩、体育媒体与内容付费、赛事版权运营、彩票终端与系统</div>
+        <div class="card-row"><strong>相关公司:</strong> 中体产业(600158)、人民网(603000)、鸿博股份(002229)、姚记科技(002605)</div>
+        <div class="card-funds"><strong>相关基金(支付宝可买):</strong><div class="fund-list"><a class="fund-tag" href="https://fund.eastmoney.com/004752.html" target="_blank" title="查看基金详情">004752 广发中证传媒ETF联接A</a><a class="fund-tag" href="https://fund.eastmoney.com/000071.html" target="_blank" title="查看基金详情">000071 华夏恒生ETF联接A</a></div></div>
+        <div class="card-row chain">🔗 <strong>传导逻辑:</strong><br>该新闻本质是内容平台的营销素材，通过展示“专家命中大奖”来提升用户付费意愿与平台活跃度，其经济传导仅存在于“内容付费收入→平台变现”这一层，与上市公司业绩关联极弱。若竞彩销量因赛事密集与营销刺激出现阶段性放量，才可能沿“体彩销量→彩票系统与终端维护订单→福彩体彩供应商收入”路径轻微传导至鸿博股份、天音控股等公司；而对中体产业、人民网而言，竞彩相关内容更多是流量入口，收入贡献占比低，难以形成报表层面的可见变化。整体看，此类资讯反映的是体育内容消费的活跃度，对A股传媒、体育板块只在主题轮动时提供情绪催化剂，不具备独立定价能力。</div>
+        <div class="card-row suggestion">💡 短期: 不作为交易依据。若传媒板块因体育赛事周期出现放量，可关注成交额与龙头股换手率是否同步放大，仅做跟随性短线参与，严格设置3%-5%止损。<br>中期: 体育内容与赛事版权是传媒行业中相对景气的细分方向，可跟踪大型赛事周期（奥运会、世界杯预选赛）带来的广告与会员收入弹性，通过传媒类指数基金小仓位布局，个股层面回避彩票业务占比过低却以“竞彩”为标签炒作的公司。</div>
+      </div>
+    </div>
+
+  <div class="footer">
+    <p>AI 投资分析日报 &middot; 每日 18:00 自动生成</p>
+    <p style="margin-top:4px">分析由 DeepSeek AI 生成，数据来源于新浪财经、东方财富等公开渠道</p>
+    <p style="margin-top:4px;color:#e15241">⚠ 以上分析仅供参考，不构成任何投资建议。投资有风险，入市需谨慎。</p>
+  </div>
+</div>
+</body>
+</html>
